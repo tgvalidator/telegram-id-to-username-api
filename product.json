@@ -1,0 +1,51 @@
+{
+  "name": "Telegram ID to Username API",
+  "brand": "TG Validator",
+  "repository": "tgvalidator/telegram-id-to-username-api",
+  "description": "Upload numeric Telegram user IDs and get the current username for each. Charged only for IDs that return a username.",
+  "official_site": "https://tgvalidator.com",
+  "canonical_docs": "https://tgvalidator.com/api-docs",
+  "base_url": "https://api.tgvalidator.com",
+  "auth": {
+    "type": "api_key",
+    "header": "X-API-Key",
+    "env": "TGVALIDATOR_API_KEY"
+  },
+  "endpoints": {
+    "bulk_submit": {
+      "method": "POST",
+      "path": "/api/v1/bulk-tasks"
+    },
+    "bulk_status": {
+      "method": "GET",
+      "path": "/api/v1/bulk-tasks/{id}"
+    },
+    "balance": {
+      "method": "GET",
+      "path": "/api/v1/balance"
+    }
+  },
+  "products": [
+    {
+      "code": "tg_id_to_username_batch",
+      "name": "Telegram Bulk ID to Username",
+      "mode": "bulk",
+      "input": "telegram_id",
+      "landing_page": "https://tgvalidator.com/products/tg_id_to_username_batch",
+      "fields": [
+        "identifier",
+        "activated",
+        "username"
+      ],
+      "bulk": {
+        "min_items": 1,
+        "max_items": 500000,
+        "min_billable": 0,
+        "country_required": false
+      }
+    }
+  ],
+  "pricing_url": "https://tgvalidator.com/pricing",
+  "license": "MIT",
+  "last_reviewed": "2026-11-30"
+}
