@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
-# TG Validator API example: bulk.
+# TG Validator API example: single, batch, bulk.
 # Requires curl; bulk polling also needs jq.
 #   export TGVALIDATOR_API_KEY=sk_your_api_key
-#   MODE=bulk ./client.sh
+#   MODE=single ./client.sh
 # Environment: MODE, SERVICE_TYPE, IDENTIFIER, IDENTIFIERS, FILE, COUNTRY, TASK_ID, API_BASE_URL.
 set -euo pipefail
 
@@ -12,8 +12,10 @@ KEY="${TGVALIDATOR_API_KEY:?Set TGVALIDATOR_API_KEY first.}"
 MODE="${MODE:-bulk}"
 
 case "$MODE" in
+  single) DEFAULT_SERVICE="tg_id_to_username" ;;
+  batch) DEFAULT_SERVICE="tg_id_to_username" ;;
   bulk) DEFAULT_SERVICE="tg_id_to_username_batch" ;;
-  *) echo "MODE must be one of: bulk" >&2; exit 1 ;;
+  *) echo "MODE must be one of: single, batch, bulk" >&2; exit 1 ;;
 esac
 SERVICE="${SERVICE_TYPE:-$DEFAULT_SERVICE}"
 

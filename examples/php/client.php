@@ -1,8 +1,8 @@
 <?php
-// TG Validator API example: bulk.
+// TG Validator API example: single, batch, bulk.
 // PHP 8 with the curl extension.
 //   export TGVALIDATOR_API_KEY=sk_your_api_key
-//   MODE=bulk php client.php
+//   MODE=single php client.php
 // Environment: MODE, SERVICE_TYPE, IDENTIFIER, IDENTIFIERS, FILE, COUNTRY, TASK_ID, API_BASE_URL.
 
 function env(string $name, string $fallback): string
@@ -13,7 +13,7 @@ function env(string $name, string $fallback): string
 
 $base = rtrim(env('API_BASE_URL', 'https://api.tgvalidator.com'), '/');
 $key = env('TGVALIDATOR_API_KEY', '');
-$defaultService = ['bulk' => 'tg_id_to_username_batch'];
+$defaultService = ['single' => 'tg_id_to_username', 'batch' => 'tg_id_to_username', 'bulk' => 'tg_id_to_username_batch'];
 $mode = env('MODE', 'bulk');
 if ($key === '') { fwrite(STDERR, "Set TGVALIDATOR_API_KEY first.\n"); exit(1); }
 if (!isset($defaultService[$mode])) { fwrite(STDERR, 'MODE must be one of: ' . implode(', ', array_keys($defaultService)) . "\n"); exit(1); }

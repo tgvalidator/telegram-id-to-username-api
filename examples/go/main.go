@@ -1,7 +1,7 @@
-// TG Validator API example: bulk.
+// TG Validator API example: single, batch, bulk.
 //
 //	export TGVALIDATOR_API_KEY=sk_your_api_key
-//	MODE=bulk go run .
+//	MODE=single go run .
 //
 // Environment: MODE, SERVICE_TYPE, IDENTIFIER, IDENTIFIERS, FILE, COUNTRY, TASK_ID, API_BASE_URL.
 package main
@@ -19,7 +19,7 @@ import (
 	"time"
 )
 
-var defaultService = map[string]string{"bulk": "tg_id_to_username_batch"}
+var defaultService = map[string]string{"single": "tg_id_to_username", "batch": "tg_id_to_username", "bulk": "tg_id_to_username_batch"}
 
 func env(name, fallback string) string {
 	if v, ok := os.LookupEnv(name); ok {

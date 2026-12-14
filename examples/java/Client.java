@@ -1,7 +1,7 @@
-// TG Validator API example: bulk.
+// TG Validator API example: single, batch, bulk.
 // Java 11+, standard library only.
 //   export TGVALIDATOR_API_KEY=sk_your_api_key
-//   MODE=bulk java Client.java
+//   MODE=single java Client.java
 // Environment: MODE, SERVICE_TYPE, IDENTIFIER, IDENTIFIERS, FILE, COUNTRY, TASK_ID, API_BASE_URL.
 import java.io.ByteArrayOutputStream;
 import java.net.URI;
@@ -22,7 +22,7 @@ import java.util.regex.Pattern;
 public class Client {
     static final String BASE = env("API_BASE_URL", "https://api.tgvalidator.com").replaceAll("/$", "");
     static final String KEY = env("TGVALIDATOR_API_KEY", "");
-    static final Map<String, String> DEFAULT_SERVICE = Map.of("bulk", "tg_id_to_username_batch");
+    static final Map<String, String> DEFAULT_SERVICE = Map.of("single", "tg_id_to_username", "batch", "tg_id_to_username", "bulk", "tg_id_to_username_batch");
     static final HttpClient HTTP = HttpClient.newHttpClient();
 
     static String env(String name, String fallback) {
